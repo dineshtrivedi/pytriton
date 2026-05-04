@@ -32,8 +32,6 @@ def main():
     parser.add_argument("--output-length", type=int, required=True, help="output length")
     args = parser.parse_args()
 
-    np.random.seed(0)
-
     output_len = np.array([args.output_length], dtype=np.int64)
     inputs = np.array([args.input])
     inputs = np.char.encode(inputs, "utf-8")

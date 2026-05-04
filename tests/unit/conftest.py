@@ -99,7 +99,7 @@ class RandomRequestsGeneratorIterator:
 
     def _generate_request(self, batch_size):
         inputs = {
-            spec.name: np.random.rand(*((batch_size,) + spec.shape)).astype(spec.dtype) for spec in self._inputs_specs
+            spec.name: np.random.default_rng().random((batch_size,) + spec.shape).astype(spec.dtype) for spec in self._inputs_specs
         }
         parameters = {name: spec["type"](spec["default"]) for name, spec in self._parameters_specs.items()}
         return Request(data=inputs, parameters=parameters)

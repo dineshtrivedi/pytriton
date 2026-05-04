@@ -27,6 +27,8 @@ from typing import AsyncGenerator, List, Tuple
 
 import aiohttp
 import numpy as np
+
+_rng = np.random.default_rng()
 from transformers import PreTrainedTokenizerBase  # pytype: disable=import-error
 from vllm.transformers_utils.tokenizer import get_tokenizer  # pytype: disable=import-error
 
@@ -90,7 +92,7 @@ async def get_request(
             # If the request rate is infinity, then we don't need to wait.
             continue
         # Sample the request interval from the exponential distribution.
-        interval = np.random.exponential(1.0 / request_rate)
+        interval = _rng.exponential(1.0 / request_rate)
         # The next request will be sent after the interval.
         await asyncio.sleep(interval)
 
@@ -173,7 +175,8 @@ async def benchmark(
 def main(args: argparse.Namespace):
     print(args)  # noqa: T201
     random.seed(args.seed)
-    np.random.seed(args.seed)
+    global _rng
+    _rng = np.random.default_rng(args.seed)
 
     model_name = args.tokenizer.replace("-", "_")
 

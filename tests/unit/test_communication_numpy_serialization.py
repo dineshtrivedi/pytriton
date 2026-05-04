@@ -14,6 +14,8 @@
 import numpy as np
 import pytest
 
+_rng = np.random.default_rng()
+
 from pytriton.proxy.data import (
     calc_serialized_size_of_numpy_with_struct_header,
     deserialize_numpy_with_struct_header,
@@ -24,15 +26,15 @@ from pytriton.proxy.data import (
 _test_cases = [
     np.ones(5),
     np.array(5),
-    np.random.random((5, 5)),
-    np.random.random((5, 5))[::2, :],
-    np.random.random((5, 5))[:, ::2],
-    np.asfortranarray(np.random.random((5, 5))),
-    np.asfortranarray(np.random.random((5, 5)))[::2, :],
-    np.asfortranarray(np.random.random((5, 5)))[:, ::2],
-    np.random.random(5).astype("f4"),
-    np.random.random(5).astype(">i8"),
-    np.random.random(5).astype("<i8"),
+    _rng.random((5, 5)),
+    _rng.random((5, 5))[::2, :],
+    _rng.random((5, 5))[:, ::2],
+    np.asfortranarray(_rng.random((5, 5))),
+    np.asfortranarray(_rng.random((5, 5)))[::2, :],
+    np.asfortranarray(_rng.random((5, 5)))[:, ::2],
+    _rng.random(5).astype("f4"),
+    _rng.random(5).astype(">i8"),
+    _rng.random(5).astype("<i8"),
     np.array([True, False, True]),
     np.array(["abc"], dtype="S3"),
     np.array(["abc"], dtype="U3"),

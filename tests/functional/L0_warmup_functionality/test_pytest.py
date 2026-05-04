@@ -550,11 +550,11 @@ def test_llm_style_warmup_with_all_types(find_free_ports):
 
             # Generate LLM-style outputs (logits for next token prediction)
             vocab_size = 50257  # GPT-2 vocabulary size
-            next_token_logits = np.random.random((batch_size, vocab_size)).astype(np.float32)
+            next_token_logits = np.random.default_rng().random((batch_size, vocab_size)).astype(np.float32)
 
             # Generate embeddings (typical transformer output)
             hidden_size = 768  # GPT-2 base hidden size
-            last_hidden_state = np.random.random((batch_size, seq_length, hidden_size)).astype(np.float32)
+            last_hidden_state = np.random.default_rng().random((batch_size, seq_length, hidden_size)).astype(np.float32)
 
             return {"next_token_logits": next_token_logits, "last_hidden_state": last_hidden_state}
 

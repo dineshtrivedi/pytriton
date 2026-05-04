@@ -25,7 +25,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 
 batch_size = 16
 image_size = (224, 224, 3)
-images_batch = np.random.uniform(size=(batch_size,) + image_size).astype(np.float32)
+images_batch = np.random.default_rng().uniform(size=(batch_size,) + image_size).astype(np.float32)
 
 logger.info("Input: %s", images_batch)
 

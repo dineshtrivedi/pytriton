@@ -174,32 +174,33 @@ def generate_warmup_data(warmup_input: WarmupInput, batch_size: int) -> np.ndarr
         return np.zeros(full_shape, dtype=warmup_input.dtype)
 
     elif warmup_input.random_data:
+        rng = np.random.default_rng()
         # Generate random data based on dtype
         if warmup_input.dtype == np.bool_:
-            return np.random.choice([True, False], size=full_shape)
+            return rng.choice([True, False], size=full_shape)
         elif np.issubdtype(warmup_input.dtype, np.integer):
             # For integer types, generate random integers in a reasonable range
             if warmup_input.dtype == np.int8:
-                return np.random.randint(-128, 127, size=full_shape, dtype=warmup_input.dtype)
+                return rng.integers(-128, 127, size=full_shape, dtype=warmup_input.dtype)
             elif warmup_input.dtype == np.uint8:
-                return np.random.randint(0, 255, size=full_shape, dtype=warmup_input.dtype)
+                return rng.integers(0, 255, size=full_shape, dtype=warmup_input.dtype)
             elif warmup_input.dtype == np.int16:
-                return np.random.randint(-32768, 32767, size=full_shape, dtype=warmup_input.dtype)
+                return rng.integers(-32768, 32767, size=full_shape, dtype=warmup_input.dtype)
             elif warmup_input.dtype == np.uint16:
-                return np.random.randint(0, 65535, size=full_shape, dtype=warmup_input.dtype)
+                return rng.integers(0, 65535, size=full_shape, dtype=warmup_input.dtype)
             else:
                 # For other integer types, use a reasonable range
-                return np.random.randint(0, 100, size=full_shape, dtype=warmup_input.dtype)
+                return rng.integers(0, 100, size=full_shape, dtype=warmup_input.dtype)
         elif np.issubdtype(warmup_input.dtype, np.floating):
             # For float types, generate random floats
-            return np.random.random(full_shape).astype(warmup_input.dtype)
+            return rng.random(full_shape).astype(warmup_input.dtype)
         elif warmup_input.dtype == np.bytes_ or warmup_input.dtype == object:
             # For bytes/string types, generate random strings
             random_strings = []
             for _ in range(np.prod(full_shape)):
                 # Generate random string of length 8-32
-                length = np.random.randint(8, 33)
-                random_str = "".join(np.random.choice(list("abcdefghijklmnopqrstuvwxyz0123456789"), length))
+                length = rng.integers(8, 33)
+                random_str = "".join(rng.choice(list("abcdefghijklmnopqrstuvwxyz0123456789"), length))
                 random_strings.append(random_str.encode("utf-8"))
             return np.array(random_strings, dtype=warmup_input.dtype).reshape(full_shape)
         else:
